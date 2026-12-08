@@ -142,15 +142,15 @@ function Journal(props: {
   );
 }
 
-/** 用紙膠帶貼上的照片 */
-function TapedPhoto({ src, tape, className = "h-44" }: { src: string | null; tape: string; className?: string }) {
+/** 用紙膠帶貼上的照片：照原比例完整顯示，不裁切；太長的直式照片限制高度 */
+function TapedPhoto({ src, tape, maxH = "max-h-[70vh]" }: { src: string | null; tape: string; maxH?: string }) {
   return (
     <figure className="relative py-2">
       <div className={`washi ${tapeClass(tape)} relative z-10 mx-auto -mb-2 -rotate-1`} aria-hidden="true" />
       {src ? (
-        <img src={src} alt="" className={`w-full rounded-sm border border-line object-cover shadow-sm ${className}`} />
+        <img src={src} alt="" className={`mx-auto block h-auto w-auto max-w-full rounded-sm border border-line shadow-sm ${maxH}`} />
       ) : (
-        <div className={`w-full animate-pulse rounded-sm border border-line bg-card ${className}`} />
+        <div className="aspect-[4/3] w-full animate-pulse rounded-sm border border-line bg-card" />
       )}
       <div className={`washi ${tapeClass(tape)} relative z-10 mx-auto -mt-2 rotate-1`} aria-hidden="true" />
     </figure>
@@ -307,7 +307,7 @@ function MemoryComposer({ tripId, initial, onDone }: { tripId: string; initial?:
             </button>
           ))}
         </div>
-        {preview && <TapedPhoto src={preview} tape={tape} className="h-28" />}
+        {preview && <TapedPhoto src={preview} tape={tape} maxH="max-h-64" />}
       </div>
 
       <div className="flex gap-2">

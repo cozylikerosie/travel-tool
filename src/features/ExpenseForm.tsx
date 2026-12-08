@@ -169,7 +169,7 @@ export function ExpenseForm({ initial, draft, tripId, defaultCurrency, onClose }
         )}
         {previewUrl && (
           <div className="relative">
-            <img src={previewUrl} alt={t("receipt")} className="max-h-48 w-full rounded-sm border border-line object-cover" />
+            <img src={previewUrl} alt={t("receipt")} className="mx-auto block h-auto max-h-72 w-auto max-w-full rounded-sm border border-line" />
             <button
               className="absolute top-2 right-2 rounded-full bg-black/55 p-1.5 text-white"
               aria-label={t("removePhoto")}
