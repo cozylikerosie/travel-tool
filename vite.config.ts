@@ -3,50 +3,36 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+// GitHub Pages 以 /<repo>/ 為根目錄；本機開發用 /
 const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1];
-const pagesBase =
+const base =
   process.env.VITE_BASE_PATH ??
-  (process.env.GITHUB_ACTIONS === "true" &&
-  repositoryName &&
-  !repositoryName.endsWith(".github.io")
+  (process.env.GITHUB_ACTIONS === "true" && repositoryName && !repositoryName.endsWith(".github.io")
     ? `/${repositoryName}/`
     : "/");
 
 export default defineConfig({
-  base: pagesBase,
+  base,
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "個人旅行工具",
-        short_name: "旅程",
-        description: "在地管理個人旅程",
+        name: "旅帳 Travel Tool",
+        short_name: "旅帳",
         lang: "zh-Hant",
-        theme_color: "#F7F5F0",
-        background_color: "#F7F5F0",
+        theme_color: "#D8C7A8",
+        background_color: "#EFE3CC",
         display: "standalone",
-        start_url: pagesBase,
-        scope: pagesBase,
+        start_url: base,
+        scope: base,
         icons: [
-          {
-            src: `${pagesBase}icon-192.png`,
-            sizes: "192x192",
-            type: "image/png",
-            purpose: "any",
-          },
-          {
-            src: `${pagesBase}icon-512.png`,
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any",
-          },
+          { src: `${base}icon-192.png`, sizes: "192x192", type: "image/png" },
+          { src: `${base}icon-512.png`, sizes: "512x512", type: "image/png" },
         ],
       },
-      workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,ico}"],
-      },
+      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,ico}"] },
     }),
   ],
 });

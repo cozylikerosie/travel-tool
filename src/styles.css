@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* 「日常手記」筆記本風格（來源：design/stitch）。換風格主要改這裡。 */
+@theme {
+  --color-desk: #d8c7a8; /* 桌面（筆記本外） */
+  --color-paper: #efe3cc; /* 紙頁 */
+  --color-card: #e8d9be; /* 卡片、頁首 */
+  --color-card-hi: #f6ecd9;
+  --color-lowest: #f7efe0;
+  --color-ink: #1c1c18;
+  --color-muted: #4a3a35;
+  --color-line: #c7b496; /* 卡片框線 */
+  --color-rule: #d8c7aa; /* 橫線 */
+  --color-outline: #7a6558;
+  --color-wine: #5d1825; /* 記帳主色 */
+  --color-wine-2: #7a2e3a;
+  --color-teal: #2a5466; /* 旅程主色 */
+  --color-teal-soft: #cfe8f4;
+  --color-forest: #003a1b;
+  --color-danger: #ba1a1a;
+  --color-accent: #5d1825;
+
+  --font-sans: "Noto Sans TC", "Noto Sans JP", system-ui, sans-serif;
+  --font-serif: "Noto Serif TC", "Noto Serif JP", serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+html,
+body {
+  background: var(--color-desk);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+select,
+textarea {
+  font-size: 16px; /* iOS 字小於 16px 會自動放大畫面 */
+}
+
+/* 筆記本裝訂處的陰影 */
+@utility notebook-spine {
+  background: linear-gradient(90deg, rgba(28, 28, 24, 0.14) 0%, rgba(28, 28, 24, 0.04) 45%, transparent 100%);
+}
+/* 橫線紙 */
+@utility notebook-ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0px, transparent 35px, #d8c7aa 35px, #d8c7aa 36px);
+}
+
+/* 紙膠帶 */
+@utility washi {
+  height: 18px;
+  width: 84px;
+  opacity: 0.9;
+  box-shadow: 0 1px 2px rgba(28, 28, 24, 0.12);
+  clip-path: polygon(2% 0%, 98% 2%, 100% 25%, 97% 50%, 100% 78%, 98% 100%, 2% 98%, 0% 72%, 3% 45%, 0% 18%);
+}
+@utility tape-cream {
+  background-color: rgba(235, 228, 210, 0.9);
+}
+@utility tape-wine {
+  background-color: rgba(122, 46, 58, 0.72);
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255, 255, 255, 0.22) 4px, rgba(255, 255, 255, 0.22) 8px);
+}
+@utility tape-teal {
+  background-color: rgba(55, 100, 119, 0.74);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+@utility tape-kraft {
+  background-color: rgba(196, 164, 124, 0.86);
+  background-image: repeating-linear-gradient(90deg, transparent, transparent 6px, rgba(28, 28, 24, 0.06) 6px, rgba(28, 28, 24, 0.06) 7px);
+}
+
+/* 底線輸入框（筆記本手寫感） */
+@utility field {
+  @apply w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-1 text-body text-ink outline-none placeholder:text-muted/60 focus:border-wine;
+}
+/* 有框的選單／日期 */
+@utility field-box {
+  @apply w-full rounded-sm border border-line bg-lowest px-2 py-1.5 text-body-sm text-ink outline-none focus:border-wine;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-[8px] px-4 py-2 text-sm font-medium transition-transform duration-100 active:scale-[0.98] disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-wine text-white hover:bg-wine-2;
+}
+@utility btn-teal {
+  @apply btn bg-teal text-white;
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-card text-ink hover:bg-card-hi;
+}
+@utility chip {
+  @apply shrink-0 rounded-sm border border-transparent px-2 py-1 text-label whitespace-nowrap text-muted;
+}
+@utility chip-on {
+  @apply chip border border-line bg-lowest text-wine;
+}
+@utility label {
+  @apply mb-1 block text-label font-medium text-muted;
+}
+@utility card {
+  @apply rounded-md border border-line bg-card;
+}
+@utility mono-money {
+  @apply font-mono font-medium tabular-nums;
+}
+/* 橫向捲動列不顯示捲軸 */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

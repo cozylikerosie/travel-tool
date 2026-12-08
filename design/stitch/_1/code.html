@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日常手記 — 今天要幹嘛？</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#3E6B7E',
+        'paper-rule': '#D8C7AA',
+        'light-primary': '#5D1825',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2E3A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#2A5466',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE8F4',
+        'light-on-secondary-container': '#163B4A',
+        'light-tertiary': '#003A1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00532A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EFE3CC',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#EFE3CC',
+        'light-surface-dim': '#D8C7A8',
+        'light-surface-bright': '#F6ECD9',
+        'light-surface-container-lowest': '#F7EFE0',
+        'light-surface-container-low': '#E8D9BE',
+        'light-surface-container': '#E0CFB0',
+        'light-surface-container-high': '#D8C5A3',
+        'light-surface-container-highest': '#CFBA96',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#EAD0CE',
+        'light-on-surface-variant': '#4A3A35',
+        'light-outline': '#7A6558',
+        'light-outline-variant': '#C7B496',
+        'light-inverse-surface': '#31312C',
+        'light-inverse-on-surface': '#F7EFE0',
+        'light-inverse-primary': '#FFB2B9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2B9',
+        'dark-on-primary': '#5C1724',
+        'dark-primary-container': '#7A2E3A',
+        'dark-on-primary-container': '#FFECED',
+        'dark-secondary': '#A0CDE3',
+        'dark-on-secondary': '#003545',
+        'dark-secondary-container': '#1F4E61',
+        'dark-on-secondary-container': '#DFF4FF',
+        'dark-tertiary': '#8ED6A1',
+        'dark-on-tertiary': '#00391B',
+        'dark-tertiary-container': '#00532A',
+        'dark-on-tertiary-container': '#C3FFCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DB',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353530',
+        'dark-on-surface': '#E5E2DB',
+        'dark-surface-variant': '#544244',
+        'dark-on-surface-variant': '#D9C1C2',
+        'dark-outline': '#A18B8D',
+        'dark-outline-variant': '#544244',
+        'dark-inverse-surface': '#E5E2DB',
+        'dark-inverse-on-surface': '#31312C',
+        'dark-inverse-primary': '#964450',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif TC"', 'sans-serif'],
+        'headline': ['"Noto Serif TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'page-flip': '450ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'page-flip': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'page-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .notebook-book {
+      perspective: 1400px;
+    }
+    .notebook-cover-leaf {
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease-out;
+    }
+    .notebook-cover-leaf.is-flipped {
+      transform: rotateY(-108deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .notebook-spine {
+      background: linear-gradient(90deg, rgba(28, 28, 24, 0.14) 0%, rgba(28, 28, 24, 0.04) 45%, transparent 100%);
+    }
+    .notebook-ruled {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        #D8C7AA 31px,
+        #D8C7AA 32px
+      );
+    }
+    .handcrafted-tape {
+      height: 12px;
+      width: 44px;
+      background-color: rgba(247, 239, 224, 0.85);
+      box-shadow: 0 1px 2px rgba(28, 28, 24, 0.10);
+      clip-path: polygon(3% 0%, 97% 3%, 100% 30%, 96% 60%, 100% 100%, 2% 96%, 0% 65%, 4% 32%);
+    }
+  </style>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto p-gutter-md flex flex-col justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Pocket Notebook Container -->
+    <main class="notebook-book relative w-full min-h-[780px] flex">
+      <!-- Underneath Opened Page (revealed when cover flips open) -->
+      <section id="opened-page-preview" aria-live="polite" class="hidden w-full min-h-[780px] rounded-r-lg rounded-l-sm bg-light-surface border border-light-outline-variant shadow-sm flex overflow-hidden">
+        <div class="w-4 shrink-0 notebook-spine border-r border-paper-rule" aria-hidden="true"></div>
+        <div class="flex-1 flex flex-col p-page-margin gap-gutter-lg notebook-ruled">
+          <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <button id="close-book-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-transform duration-state-change ease-state-change active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">合上本子</span>
+            </button>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="preview-chapter-tag" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">日常記帳章節</span>
+            <h2 id="preview-chapter-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">2026 / 12 / 06 · 週日</h2>
+            <p id="preview-chapter-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">已翻開至今日記帳頁，隨時寫下一筆花費。</p>
+          </div>
+
+          <div id="preview-list" class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <!-- Populated dynamically on flip -->
+          </div>
+
+          <div class="mt-auto pt-gutter-md flex items-center justify-between gap-gutter-sm border-t border-paper-rule">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">點選下方按鈕切換另一章節</span>
+            <button id="switch-chapter-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-transform duration-state-change ease-state-change active:scale-[0.98]">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">翻到旅程頁</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closed Notebook Cover (Traveler's Cord & Charm Style) -->
+      <section id="notebook-cover" aria-label="筆記本封面" class="notebook-cover-leaf relative w-full min-h-[780px] rounded-r-lg rounded-l-sm bg-light-surface-container-low border border-light-outline-variant shadow-md flex overflow-hidden">
+        <!-- Subtle Left Paper Fold Shadow (No Red Spine) -->
+        <div class="w-4 shrink-0 notebook-spine border-r border-paper-rule" aria-hidden="true"></div>
+
+        <!-- Cover Surface -->
+        <div class="relative flex-1 flex flex-col justify-between p-gutter-xl bg-light-surface-container-low">
+          <!-- Clean Top Space + Subtle Cord & Charm Customizer -->
+          <div class="pt-gutter-md flex items-center justify-between gap-gutter-sm">
+            <!-- Cord Color Picker -->
+            <div class="flex items-center gap-gutter-xs" role="radiogroup" aria-label="選擇繩子顏色">
+              <button type="button" data-cord-color="bg-light-on-surface" aria-label="炭墨繩子" aria-checked="true" role="radio" class="cord-color-btn w-5 h-5 rounded-full bg-light-on-surface ring-2 ring-offset-2 ring-light-primary"></button>
+              <button type="button" data-cord-color="bg-light-primary" aria-label="酒紅繩子" aria-checked="false" role="radio" class="cord-color-btn w-5 h-5 rounded-full bg-light-primary"></button>
+              <button type="button" data-cord-color="bg-light-secondary" aria-label="海霧藍繩子" aria-checked="false" role="radio" class="cord-color-btn w-5 h-5 rounded-full bg-light-secondary"></button>
+              <button type="button" data-cord-color="bg-light-tertiary" aria-label="森林綠繩子" aria-checked="false" role="radio" class="cord-color-btn w-5 h-5 rounded-full bg-light-tertiary"></button>
+            </div>
+
+            <!-- Charm Picker -->
+            <div class="flex items-center gap-gutter-xs" role="radiogroup" aria-label="選擇吊飾">
+              <button type="button" data-charm="star" aria-label="星星吊飾" aria-checked="true" role="radio" class="charm-btn w-7 h-7 rounded-full bg-light-surface border border-light-primary text-light-on-surface flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">star</span>
+              </button>
+              <button type="button" data-charm="moon" aria-label="月亮吊飾" aria-checked="false" role="radio" class="charm-btn w-7 h-7 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+              </button>
+              <button type="button" data-charm="flower" aria-label="小花吊飾" aria-checked="false" role="radio" class="charm-btn w-7 h-7 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">local_florist</span>
+              </button>
+              <button type="button" data-charm="flight" aria-label="飛機吊飾" aria-checked="false" role="radio" class="charm-btn w-7 h-7 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flight</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Center Horizontal Elastic Cord with Hanging Charm (Reference Style) -->
+          <div class="relative -mx-gutter-xl my-auto flex flex-col items-center">
+            <div id="cover-cord" class="w-full h-1 bg-light-on-surface shadow-sm transition-colors duration-state-change"></div>
+            <!-- Hanging Charm -->
+            <div class="flex flex-col items-center -mt-0.5 pointer-events-none">
+              <span class="w-2 h-2 rounded-full border border-light-outline bg-light-surface-container-lowest"></span>
+              <span id="cover-charm-icon" class="material-symbols-outlined text-[36px] text-light-on-surface drop-shadow-sm" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+            </div>
+          </div>
+
+          <!-- Two Handcrafted Paper Tag Options: 記帳 & 旅程 -->
+          <section aria-label="選擇章節" class="pb-gutter-lg flex flex-col">
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <!-- Option 1: 記帳 -->
+              <div role="button" tabindex="0" id="choose-expense" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="relative w-full -rotate-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xs shadow-sm hover:bg-light-surface-bright hover:rotate-0 active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+                <div class="handcrafted-tape mx-auto -mt-3 mb-gutter-xs -rotate-2" aria-hidden="true"></div>
+                <div class="border border-dashed border-light-outline-variant rounded-sm px-gutter-sm py-gutter-md flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">receipt_long</span>
+                  <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">記帳</span>
+                </div>
+              </div>
+
+              <!-- Option 2: 旅程 -->
+              <div role="button" tabindex="0" id="choose-travel" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="relative w-full rotate-1 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xs shadow-sm hover:bg-light-surface-bright hover:rotate-0 active:scale-[0.98] transition-transform duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary">
+                <div class="handcrafted-tape mx-auto -mt-3 mb-gutter-xs rotate-2" aria-hidden="true"></div>
+                <div class="border border-dashed border-light-outline-variant rounded-sm px-gutter-sm py-gutter-md flex flex-col items-center justify-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[22px] text-light-secondary" aria-hidden="true">explore</span>
+                  <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">旅程</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const cover = document.getElementById('notebook-cover');
+      const preview = document.getElementById('opened-page-preview');
+      const closeBtn = document.getElementById('close-book-btn');
+      const chooseExpense = document.getElementById('choose-expense');
+      const chooseTravel = document.getElementById('choose-travel');
+      const switchBtn = document.getElementById('switch-chapter-btn');
+      const chapterTag = document.getElementById('preview-chapter-tag');
+      const chapterTitle = document.getElementById('preview-chapter-title');
+      const chapterSub = document.getElementById('preview-chapter-sub');
+      const previewList = document.getElementById('preview-list');
+
+      let currentChapter = 'expense';
+
+      function renderChapter(chapter) {
+        currentChapter = chapter;
+        if (chapter === 'expense') {
+          chapterTag.textContent = '日常記帳章節';
+          chapterTag.className = 'font-label text-label-sm text-light-primary';
+          chapterTitle.textContent = '2026 / 12 / 06 · 週日';
+          chapterSub.textContent = '今日已記錄 5 筆花費，共計 NT$ 1,360。';
+          switchBtn.querySelector('span').textContent = '翻到旅程頁';
+          previewList.innerHTML = [
+            ['阜杭豆漿與飯糰', '08:30 · 飲食', 'NT$ 115'],
+            ['悠遊卡加值', '09:15 · 通勤', 'NT$ 500'],
+            ['巷口乾麵與燙青菜', '12:40 · 飲食', 'NT$ 145'],
+            ['無印良品再生紙筆記本', '15:20 · 生活', 'NT$ 180']
+          ].map(function (item) {
+            return '<div class="flex items-baseline justify-between gap-gutter-sm py-gutter-xs border-b border-paper-rule">' +
+              '<div class="flex flex-col">' +
+                '<span class="font-body text-body-md text-light-on-surface">' + item[0] + '</span>' +
+                '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + item[1] + '</span>' +
+              '</div>' +
+              '<span class="font-mono text-mono-md text-light-primary tabular-nums">' + item[2] + '</span>' +
+            '</div>';
+          }).join('');
+        } else {
+          chapterTag.textContent = '旅程紀錄章節';
+          chapterTag.className = 'font-label text-label-sm text-light-secondary';
+          chapterTitle.textContent = '九份・金瓜石兩日小旅行';
+          chapterSub.textContent = '2026 / 11 / 28 — 11 / 29 · 陰偶晴';
+          switchBtn.querySelector('span').textContent = '翻到記帳頁';
+          previewList.innerHTML = [
+            ['14:20 · 瑞芳車站 → 黃金博物館', '搭公車上山時開始飄細雨，山嵐把遠處的基隆山遮住一半。'],
+            ['16:45 · 豎崎路茶坊', '點了一壺熱烏龍配綠豆糕，看著底下燈籠一盞盞亮起來。'],
+            ['10:15 · 報時山棧道', '隔天早上放晴了，海風很大但視野清楚，看得到陰陽海。']
+          ].map(function (item) {
+            return '<div class="flex flex-col gap-gutter-xs py-gutter-xs border-b border-paper-rule">' +
+              '<span class="font-mono text-mono-sm text-light-secondary tabular-nums">' + item[0] + '</span>' +
+              '<p class="font-body text-body-md text-light-on-surface text-pretty">' + item[1] + '</p>' +
+            '</div>';
+          }).join('');
+        }
+      }
+
+      function openTo(chapter) {
+        renderChapter(chapter);
+        preview.classList.remove('hidden');
+        cover.classList.add('is-flipped');
+        setTimeout(function () {
+          cover.classList.add('hidden');
+        }, 320);
+      }
+
+      chooseExpense.addEventListener('click', function () { openTo('expense'); });
+      chooseTravel.addEventListener('click', function () { openTo('travel'); });
+      chooseExpense.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTo('expense'); } });
+      chooseTravel.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTo('travel'); } });
+      closeBtn.addEventListener('click', function () {
+        cover.classList.remove('hidden');
+        requestAnimationFrame(function () {
+          cover.classList.remove('is-flipped');
+        });
+        setTimeout(function () {
+          preview.classList.add('hidden');
+        }, 320);
+      });
+      switchBtn.addEventListener('click', function () {
+        renderChapter(currentChapter === 'expense' ? 'travel' : 'expense');
+      });
+
+      const coverCord = document.getElementById('cover-cord');
+      const coverCharmIcon = document.getElementById('cover-charm-icon');
+      const cordBtns = document.querySelectorAll('.cord-color-btn');
+      const charmBtns = document.querySelectorAll('.charm-btn');
+      const cordClasses = ['bg-light-on-surface', 'bg-light-primary', 'bg-light-secondary', 'bg-light-tertiary'];
+      const charmMap = {
+        star: 'star',
+        moon: 'dark_mode',
+        flower: 'local_florist',
+        flight: 'flight'
+      };
+
+      cordBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const colorClass = btn.getAttribute('data-cord-color');
+          cordClasses.forEach(function (c) { coverCord.classList.remove(c); });
+          coverCord.classList.add(colorClass);
+          cordBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.classList.toggle('ring-2', active);
+            b.classList.toggle('ring-offset-2', active);
+            b.classList.toggle('ring-light-primary', active);
+          });
+        });
+      });
+
+      charmBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const charmKey = btn.getAttribute('data-charm');
+          coverCharmIcon.textContent = charmMap[charmKey] || 'star';
+          charmBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.classList.toggle('border-light-primary', active);
+            b.classList.toggle('text-light-on-surface', active);
+            b.classList.toggle('border-light-outline-variant', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+        });
+      });
+
+      renderChapter('expense');
+    })();
+  </script>
+
+
+</body></html>

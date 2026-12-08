@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本月記帳回顧頁 — 日常手記</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#3E6B7E',
+        'paper-rule': '#D8C7AA',
+        'light-primary': '#5D1825',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2E3A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#2A5466',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE8F4',
+        'light-on-secondary-container': '#163B4A',
+        'light-tertiary': '#003A1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00532A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EFE3CC',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#EFE3CC',
+        'light-surface-dim': '#D8C7A8',
+        'light-surface-bright': '#F6ECD9',
+        'light-surface-container-lowest': '#F7EFE0',
+        'light-surface-container-low': '#E8D9BE',
+        'light-surface-container': '#E0CFB0',
+        'light-surface-container-high': '#D8C5A3',
+        'light-surface-container-highest': '#CFBA96',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#EAD0CE',
+        'light-on-surface-variant': '#4A3A35',
+        'light-outline': '#7A6558',
+        'light-outline-variant': '#C7B496',
+        'light-inverse-surface': '#31312C',
+        'light-inverse-on-surface': '#F7EFE0',
+        'light-inverse-primary': '#FFB2B9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2B9',
+        'dark-on-primary': '#5C1724',
+        'dark-primary-container': '#7A2E3A',
+        'dark-on-primary-container': '#FFECED',
+        'dark-secondary': '#A0CDE3',
+        'dark-on-secondary': '#003545',
+        'dark-secondary-container': '#1F4E61',
+        'dark-on-secondary-container': '#DFF4FF',
+        'dark-tertiary': '#8ED6A1',
+        'dark-on-tertiary': '#00391B',
+        'dark-tertiary-container': '#00532A',
+        'dark-on-tertiary-container': '#C3FFCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DB',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353530',
+        'dark-on-surface': '#E5E2DB',
+        'dark-surface-variant': '#544244',
+        'dark-on-surface-variant': '#D9C1C2',
+        'dark-outline': '#A18B8D',
+        'dark-outline-variant': '#544244',
+        'dark-inverse-surface': '#E5E2DB',
+        'dark-inverse-on-surface': '#31312C',
+        'dark-inverse-primary': '#964450',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif TC"', 'sans-serif'],
+        'headline': ['"Noto Serif TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'page-flip': '450ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'page-flip': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'page-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .notebook-spine {
+      background: linear-gradient(90deg, rgba(28, 28, 24, 0.14) 0%, rgba(28, 28, 24, 0.04) 45%, transparent 100%);
+    }
+    .notebook-ruled {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 35px,
+        #D8C7AA 35px,
+        #D8C7AA 36px
+      );
+    }
+  </style>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto p-gutter-sm flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Open Notebook Page Shell -->
+    <div class="flex-1 rounded-r-lg rounded-l-sm bg-light-surface border border-light-outline-variant shadow-sm flex overflow-hidden">
+      <!-- Left Binding Spine -->
+      <div class="w-3.5 shrink-0 notebook-spine border-r border-paper-rule" aria-hidden="true"></div>
+
+      <!-- Page Content -->
+      <div class="flex-1 flex flex-col">
+        <!-- Top Notebook Shell Header & Index Tabs -->
+        <header class="px-page-margin pt-gutter-md pb-0 bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-transform duration-state-change ease-state-change active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">合上本子</span>
+            </button>
+          </div>
+
+          <!-- Chapter Index Tabs -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+            <nav role="tablist" aria-label="筆記本章節" class="flex items-center gap-gutter-sm">
+              <button role="tab" id="tab-expense" aria-selected="true" tabindex="0" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border-b-2 border-light-primary text-light-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg">日常記帳</span>
+              </button>
+              <button role="tab" id="tab-travel" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+                <span data-design-text-token="label-lg">旅程紀錄</span>
+              </button>
+            </nav>
+          </div>
+        </header>
+
+        <!-- Ruled Notebook Main Area -->
+        <main class="flex-1 p-page-margin notebook-ruled flex flex-col gap-gutter-md">
+          <!-- Month Header & Switcher -->
+          <section class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">本月記帳回顧</span>
+                <h1 id="review-month-title" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">2026 / 12</h1>
+              </div>
+
+              <div role="group" aria-label="切換月份" class="inline-flex items-center gap-gutter-xs rounded bg-light-surface-container-low border border-light-outline-variant p-gutter-xs">
+                <button type="button" data-month="11" class="month-btn px-gutter-sm py-gutter-xs rounded-sm font-mono text-mono-sm text-light-on-surface-variant hover:text-light-on-surface">
+                  <span data-design-text-token="mono-sm">11月</span>
+                </button>
+                <button type="button" data-month="12" aria-pressed="true" class="month-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-sm text-light-primary">
+                  <span data-design-text-token="mono-sm">12月</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Monthly Summary Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md grid grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本月總花費</span>
+                <span id="review-total" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 4,860</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs border-l border-paper-rule pl-gutter-md">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">記帳統計</span>
+                <span id="review-meta" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">14 筆 · 日均 NT$ 810</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Category Pie Chart & Legend on Ruled Paper -->
+          <section aria-label="分類比例圓餅圖" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">分類比例</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">圓餅圖</span>
+            </div>
+
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md">
+              <!-- SVG Pie Chart -->
+              <div class="w-28 h-28 shrink-0 flex items-center justify-center">
+                <svg id="category-pie-svg" viewBox="0 0 100 100" class="w-full h-full -rotate-90" role="img" aria-label="本月支出分類圓餅圖">
+                  <!-- Populated by JS -->
+                </svg>
+              </div>
+
+              <!-- Category Legend -->
+              <ul id="category-list" class="flex-1 flex flex-col gap-gutter-xs">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+          </section>
+
+          <!-- Daily Summary List -->
+          <section aria-label="近期每日小結" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">每日小結</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">最近四天</span>
+            </div>
+
+            <ul id="daily-list" class="flex flex-col">
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">12 / 06 · 週日</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">5 筆</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 1,360</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">12 / 05 · 週六</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4 筆</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 1,680</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">12 / 04 · 週五</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">3 筆</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 940</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex items-baseline gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">12 / 02 · 週三</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2 筆</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 880</span>
+              </li>
+            </ul>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const monthData = {
+        '12': {
+          title: '2026 / 12',
+          total: 'NT$ 4,860',
+          meta: '14 筆 · 日均 NT$ 810',
+          categories: [
+            { name: '飲食', amount: 'NT$ 2,140', pct: 44, dot: 'bg-light-primary', hex: '#5D1825' },
+            { name: '通勤', amount: 'NT$ 1,120', pct: 23, dot: 'bg-light-secondary', hex: '#2A5466' },
+            { name: '生活', amount: 'NT$ 980', pct: 20, dot: 'bg-light-tertiary', hex: '#003A1B' },
+            { name: '聚餐', amount: 'NT$ 620', pct: 13, dot: 'bg-light-outline', hex: '#7A6558' }
+          ],
+          daily: [
+            ['12 / 06 · 週日', '5 筆', 'NT$ 1,360'],
+            ['12 / 05 · 週六', '4 筆', 'NT$ 1,680'],
+            ['12 / 04 · 週五', '3 筆', 'NT$ 940'],
+            ['12 / 02 · 週三', '2 筆', 'NT$ 880']
+          ]
+        },
+        '11': {
+          title: '2026 / 11',
+          total: 'NT$ 12,450',
+          meta: '38 筆 · 日均 NT$ 415',
+          categories: [
+            { name: '飲食', amount: 'NT$ 5,480', pct: 44, dot: 'bg-light-primary', hex: '#5D1825' },
+            { name: '旅途', amount: 'NT$ 3,240', pct: 26, dot: 'bg-light-secondary', hex: '#2A5466' },
+            { name: '生活', amount: 'NT$ 2,230', pct: 18, dot: 'bg-light-tertiary', hex: '#003A1B' },
+            { name: '通勤', amount: 'NT$ 1,500', pct: 12, dot: 'bg-light-outline', hex: '#7A6558' }
+          ],
+          daily: [
+            ['11 / 29 · 週日', '6 筆', 'NT$ 1,890'],
+            ['11 / 28 · 週六', '5 筆', 'NT$ 2,150'],
+            ['11 / 24 · 週二', '3 筆', 'NT$ 640'],
+            ['11 / 21 · 週六', '4 筆', 'NT$ 1,120']
+          ]
+        }
+      };
+
+      const titleEl = document.getElementById('review-month-title');
+      const totalEl = document.getElementById('review-total');
+      const metaEl = document.getElementById('review-meta');
+      const pieSvg = document.getElementById('category-pie-svg');
+      const catListEl = document.getElementById('category-list');
+      const dailyListEl = document.getElementById('daily-list');
+      const monthBtns = document.querySelectorAll('.month-btn');
+
+      function renderMonth(m) {
+        const d = monthData[m];
+        if (!d) return;
+        titleEl.textContent = d.title;
+        totalEl.textContent = d.total;
+        metaEl.textContent = d.meta;
+
+        const r = 25;
+        const circumference = 2 * Math.PI * r;
+        let cumulative = 0;
+
+        pieSvg.innerHTML = d.categories.map(function (c) {
+          const sliceLen = (c.pct / 100) * circumference;
+          const offset = -cumulative;
+          cumulative += sliceLen;
+          return '<circle cx="50" cy="50" r="' + r + '" fill="transparent" stroke="' + c.hex + '" stroke-width="46" stroke-dasharray="' + sliceLen.toFixed(2) + ' ' + circumference.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '" />';
+        }).join('');
+
+        catListEl.innerHTML = d.categories.map(function (c) {
+          return '<li class="flex items-center justify-between gap-gutter-xs">' +
+            '<div class="flex items-center gap-gutter-xs">' +
+              '<span class="w-2.5 h-2.5 rounded-full ' + c.dot + ' shrink-0" aria-hidden="true"></span>' +
+              '<span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">' + c.name + '</span>' +
+            '</div>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + c.amount + ' (' + c.pct + '%)</span>' +
+          '</li>';
+        }).join('');
+
+        dailyListEl.innerHTML = d.daily.map(function (row) {
+          return '<li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">' +
+            '<div class="flex items-baseline gap-gutter-sm">' +
+              '<span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">' + row[0] + '</span>' +
+              '<span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">' + row[1] + '</span>' +
+            '</div>' +
+            '<span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">' + row[2] + '</span>' +
+          '</li>';
+        }).join('');
+      }
+
+      monthBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const m = btn.getAttribute('data-month');
+          renderMonth(m);
+          monthBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-surface-container-lowest', active);
+            b.classList.toggle('border', active);
+            b.classList.toggle('border-light-outline-variant', active);
+            b.classList.toggle('text-light-primary', active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+        });
+      });
+
+      renderMonth('12');
+    })();
+  </script>
+
+
+</body></html>

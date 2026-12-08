@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日常記帳頁 (P. 01) — 日常手記</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#3E6B7E',
+        'paper-rule': '#D8C7AA',
+        'light-primary': '#5D1825',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#7A2E3A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#2A5466',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CFE8F4',
+        'light-on-secondary-container': '#163B4A',
+        'light-tertiary': '#003A1B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00532A',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EFE3CC',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#EFE3CC',
+        'light-surface-dim': '#D8C7A8',
+        'light-surface-bright': '#F6ECD9',
+        'light-surface-container-lowest': '#F7EFE0',
+        'light-surface-container-low': '#E8D9BE',
+        'light-surface-container': '#E0CFB0',
+        'light-surface-container-high': '#D8C5A3',
+        'light-surface-container-highest': '#CFBA96',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#EAD0CE',
+        'light-on-surface-variant': '#4A3A35',
+        'light-outline': '#7A6558',
+        'light-outline-variant': '#C7B496',
+        'light-inverse-surface': '#31312C',
+        'light-inverse-on-surface': '#F7EFE0',
+        'light-inverse-primary': '#FFB2B9',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2B9',
+        'dark-on-primary': '#5C1724',
+        'dark-primary-container': '#7A2E3A',
+        'dark-on-primary-container': '#FFECED',
+        'dark-secondary': '#A0CDE3',
+        'dark-on-secondary': '#003545',
+        'dark-secondary-container': '#1F4E61',
+        'dark-on-secondary-container': '#DFF4FF',
+        'dark-tertiary': '#8ED6A1',
+        'dark-on-tertiary': '#00391B',
+        'dark-tertiary-container': '#00532A',
+        'dark-on-tertiary-container': '#C3FFCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DB',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353530',
+        'dark-on-surface': '#E5E2DB',
+        'dark-surface-variant': '#544244',
+        'dark-on-surface-variant': '#D9C1C2',
+        'dark-outline': '#A18B8D',
+        'dark-outline-variant': '#544244',
+        'dark-inverse-surface': '#E5E2DB',
+        'dark-inverse-on-surface': '#31312C',
+        'dark-inverse-primary': '#964450',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Noto Serif TC"', 'sans-serif'],
+        'headline': ['"Noto Serif TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'page-flip': '450ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'page-flip': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'page-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .notebook-spine {
+      background: linear-gradient(90deg, rgba(28, 28, 24, 0.14) 0%, rgba(28, 28, 24, 0.04) 45%, transparent 100%);
+    }
+    .notebook-ruled {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 35px,
+        #D8C7AA 35px,
+        #D8C7AA 36px
+      );
+    }
+  </style>
+</head>
+<body class="bg-light-surface-dim text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto p-gutter-sm flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Open Notebook Page Shell -->
+    <div class="flex-1 rounded-r-lg rounded-l-sm bg-light-surface border border-light-outline-variant shadow-sm flex overflow-hidden">
+      <!-- Left Binding Spine -->
+      <div class="w-3.5 shrink-0 notebook-spine border-r border-paper-rule" aria-hidden="true"></div>
+
+      <!-- Page Content -->
+      <div class="flex-1 flex flex-col">
+        <!-- Top Notebook Shell Header & Index Tabs -->
+        <header class="px-page-margin pt-gutter-md pb-0 bg-light-surface-container-low border-b border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-transform duration-state-change ease-state-change active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">合上本子</span>
+            </button>
+          </div>
+
+          <!-- Chapter Index Tabs -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+            <nav role="tablist" aria-label="筆記本章節" class="flex items-center gap-gutter-sm">
+              <button role="tab" id="tab-expense" aria-selected="true" tabindex="0" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm border-b-2 border-light-primary text-light-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+                <span data-design-text-token="label-lg">日常記帳</span>
+              </button>
+              <button role="tab" id="tab-travel" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+                <span data-design-text-token="label-lg">旅程紀錄</span>
+              </button>
+            </nav>
+          </div>
+        </header>
+
+        <!-- Ruled Notebook Main Area -->
+        <main class="flex-1 p-page-margin notebook-ruled flex flex-col gap-gutter-md">
+          <!-- Date & Monthly Summary Header -->
+          <section class="flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">2026 / 12 / 06</h1>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">週日 · 晴</span>
+            </div>
+
+            <!-- Summary Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md grid grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">今日花費</span>
+                <span id="today-total" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 1,360</span>
+              </div>
+              <a href="../monthly-expense-review/MonthlyExpenseReview.html" class="flex flex-col gap-gutter-xs border-l border-paper-rule pl-gutter-md hover:opacity-80 transition-opacity duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">本月累計</span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary" data-design-text-token="label-sm">
+                    <span>回顧</span>
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+                <span id="month-total" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">NT$ 4,860</span>
+              </a>
+            </article>
+          </section>
+
+          <!-- Ruled Expense List -->
+          <section aria-label="今日帳目明細" class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">今日明細</h2>
+              <span id="entry-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">5 筆</span>
+            </div>
+
+            <ul id="expense-list" class="flex flex-col">
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">阜杭豆漿與飯糰</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08:30 · 飲食</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 115</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">悠遊卡加值</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">09:15 · 通勤</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 500</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">巷口乾麵與燙青菜</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12:40 · 飲食</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 145</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">無印良品再生紙筆記本</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15:20 · 生活</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 180</span>
+              </li>
+              <li class="flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">和朋友吃熱炒分攤</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">19:10 · 聚餐</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ 420</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Inline Quick-Add Form -->
+          <section aria-label="新增記帳" class="mt-auto pt-gutter-md">
+            <form id="add-expense-form" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-2 gap-gutter-sm items-end">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">花費項目</span>
+                  <input id="expense-title-input" type="text" required placeholder="手沖拿鐵" class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:ring-0 focus:border-light-primary">
+                </label>
+                <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">金額</span>
+                  <input id="expense-amount-input" type="number" min="1" required placeholder="130" inputmode="numeric" class="w-full bg-transparent border-0 border-b border-light-outline-variant px-0 py-gutter-xs font-mono text-mono-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:ring-0 focus:border-light-primary tabular-nums">
+                </label>
+              </div>
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">記上一筆</span>
+              </button>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('add-expense-form');
+      const titleInput = document.getElementById('expense-title-input');
+      const amountInput = document.getElementById('expense-amount-input');
+      const list = document.getElementById('expense-list');
+      const todayTotalEl = document.getElementById('today-total');
+      const monthTotalEl = document.getElementById('month-total');
+      const countEl = document.getElementById('entry-count');
+
+      let todayTotal = 1360;
+      let monthTotal = 4860;
+      let count = 5;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = titleInput.value.trim();
+        const amount = parseInt(amountInput.value, 10);
+        if (!title || isNaN(amount) || amount <= 0) return;
+
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+
+        const li = document.createElement('li');
+        li.className = 'flex items-baseline justify-between gap-gutter-sm py-gutter-sm border-b border-paper-rule';
+        li.innerHTML =
+          '<div class="flex flex-col">' +
+            '<span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md"></span>' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">' + hh + ':' + mm + ' · 隨手記</span>' +
+          '</div>' +
+          '<span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">NT$ ' + amount.toLocaleString('en-US') + '</span>';
+        li.querySelector('span').textContent = title;
+        list.appendChild(li);
+
+        todayTotal += amount;
+        monthTotal += amount;
+        count += 1;
+
+        todayTotalEl.textContent = 'NT$ ' + todayTotal.toLocaleString('en-US');
+        monthTotalEl.textContent = 'NT$ ' + monthTotal.toLocaleString('en-US');
+        countEl.textContent = count + ' 筆';
+
+        titleInput.value = '';
+        amountInput.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>
