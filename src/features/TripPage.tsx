@@ -36,8 +36,8 @@ export function TripPage({ id }: { id: string }) {
       <section className="flex flex-col gap-1 border-b border-line pb-2">
         <div className="flex items-center justify-between gap-2">
           <span className="font-mono text-label text-teal tabular-nums">{slashRange(trip.startDate, trip.endDate)}</span>
-          <button className="-mr-1 inline-flex items-center gap-1 p-1 text-label font-medium text-muted" aria-label={t("editTrip")} onClick={() => setEditing({ kind: "trip" })}>
-            {trip.currency} <Settings2 size={15} />
+          <button className="-mr-1 inline-flex items-center gap-1 p-1 text-label font-medium text-muted" onClick={() => setEditing({ kind: "trip" })}>
+            <Settings2 size={15} /> {t("editTrip")}
           </button>
         </div>
         <h1 className="font-serif text-2xl font-semibold text-balance">{trip.name}</h1>
