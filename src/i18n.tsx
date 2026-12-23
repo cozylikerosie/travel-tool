@@ -150,6 +150,10 @@ const zh = {
   tape_kraft: "牛皮",
   writeEntry: "寫下這段旅程",
   journal: "隨筆",
+  exportTable: "輸出表格",
+  downloadCsv: "下載表格（CSV）",
+  date: "日期",
+  time: "時間",
 };
 
 type Dict = typeof zh;
@@ -292,6 +296,10 @@ const ja: Dict = {
   tape_kraft: "クラフト",
   writeEntry: "この旅を書き留める",
   journal: "記録",
+  exportTable: "表に書き出す",
+  downloadCsv: "表をダウンロード（CSV）",
+  date: "日付",
+  time: "時刻",
 };
 
 const en: Dict = {
@@ -431,6 +439,10 @@ const en: Dict = {
   tape_kraft: "Kraft",
   writeEntry: "Write this moment",
   journal: "Notes",
+  exportTable: "Export table",
+  downloadCsv: "Download table (CSV)",
+  date: "Date",
+  time: "Time",
 };
 
 const dicts: Record<Lang, Dict> = { zh, ja, en };

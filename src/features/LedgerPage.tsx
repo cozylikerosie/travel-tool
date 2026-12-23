@@ -1,4 +1,4 @@
-import { ArrowRight, Camera, ChevronLeft, ChevronRight, NotebookPen } from "lucide-react";
+import { ArrowRight, Camera, ChevronLeft, ChevronRight, NotebookPen, Table2 } from "lucide-react";
 import { useState } from "react";
 import { go } from "../app/router";
 import { useCategories } from "../data/categories";
@@ -9,6 +9,7 @@ import { useI18n } from "../i18n";
 import { addDays, slashDate, toDateStr, weekday } from "../lib/dates";
 import { CURRENCY_CODES, formatTotals } from "../lib/money";
 import { ExpenseForm, type ExpenseDraft } from "./ExpenseForm";
+import { ExportSheet } from "./ExportSheet";
 import { ExpenseLine, SectionHead } from "./Spending";
 
 const recall = (k: string, d: string) => {
@@ -27,6 +28,8 @@ export function LedgerPage() {
   const today = toDateStr(new Date());
   const [day, setDay] = useState(today);
   const [editing, setEditing] = useState<Expense | ExpenseDraft | null>(null);
+
+  const [exporting, setExporting] = useState(false);
 
   // 快速記帳
   const [item, setItem] = useState("");
@@ -105,6 +108,9 @@ export function LedgerPage() {
             <span className="mono-money break-words whitespace-pre-line">{formatTotals(monthRows, locale, currency)}</span>
           </button>
         </article>
+        <button className="btn-ghost w-full" onClick={() => setExporting(true)}>
+          <Table2 size={18} className="text-teal" /> {t("exportTable")}
+        </button>
       </section>
 
       <section aria-label={t("dayDetail")} className="flex flex-col gap-1">
@@ -194,6 +200,7 @@ export function LedgerPage() {
           }}
         />
       )}
+      {exporting && <ExportSheet onClose={() => setExporting(false)} />}
     </>
   );
 }
